@@ -170,6 +170,8 @@ const int STATUS_TIMEOUT = 1;
 const int STATUS_MEMOUT = 2;
 const int STATUS_RUNNING = 3;
 
+const int SLEEP_MS = 5;
+
 int main(int argc, const char** argv) {
 
     Timer::init();
@@ -269,6 +271,8 @@ int main(int argc, const char** argv) {
                 child.runtimeSecs = endtime - child.starttime;
                 child.retval = status;
                 child.running = false;
+            } else {
+                std::this_thread::sleep_for(std::chrono::milliseconds(SLEEP_MS));
             }
         }
     });
@@ -410,6 +414,7 @@ int main(int argc, const char** argv) {
         }
         
         if (allExiting) break;
+        std::this_thread::sleep_for(std::chrono::milliseconds(SLEEP_MS));
     }
 
     allExiting = true;
